@@ -1,0 +1,32 @@
+# AGENTS.md
+
+Este arquivo orienta agentes de IA (como o Claude Code) ao trabalhar neste repositório.
+
+## Sobre o projeto
+
+**clone-tabnews-ia** é uma reimplementação do [TabNews](https://www.tabnews.com.br), desenvolvida como exercício do curso.dev (curso de IA do TabNews).
+
+O projeto está em estágio inicial: por enquanto há apenas uma página simples, sem banco de dados, API, testes ou componentes.
+
+## Stack
+
+- **Next.js 16.2.12** com App Router (diretório `app/`)
+- **React 19.3.1**
+- **JavaScript** (sem TypeScript)
+
+## Estrutura
+
+- `app/layout.js` — layout raiz (`lang="pt-BR"`, título "Curso de IA")
+- `app/page.js` — página inicial, exibe um `<h1>` sobre o curso
+
+## Comandos
+
+```bash
+npm run dev     # servidor de desenvolvimento
+npm run build   # build de produção
+npm run start   # servir o build de produção
+```
+
+## Convenções
+
+- Idioma do projeto: português do Brasil (conteúdo e mensagens de commit).
