@@ -25,6 +25,9 @@ O projeto está em estágio inicial: por enquanto há apenas uma página simples
 npm run dev     # servidor de desenvolvimento
 npm run build   # build de produção
 npm run start   # servir o build de produção
+npm run lint    # verificar o código com ESLint
+npm run format  # formatar o código com Prettier
+npm run format:check  # verificar a formatação sem alterar arquivos
 ```
 
 ## Convenções
