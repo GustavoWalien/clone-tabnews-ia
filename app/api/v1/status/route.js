@@ -2,7 +2,7 @@ import { query } from "@/infra/database";
 
 const DATABASE_STATUS_QUERY = `
   SELECT
-    '18.0' AS version,
+    split_part(current_setting('server_version'), ' ', 1) AS version,
     current_setting('max_connections')::int AS max_connections,
     (
       SELECT count(*)::int
