@@ -10,7 +10,10 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "prepare": "husky",
-    "test": "vitest run"
+    "test": "vitest run",
+    "db:up": "docker compose --env-file .env.development up -d --wait",
+    "db:stop": "docker compose --env-file .env.development stop",
+    "db:down": "docker compose --env-file .env.development down"
   },
   "repository": {
     "type": "git",
@@ -25,6 +28,7 @@
   "homepage": "https://github.com/GustavoWalien/clone-tabnews-ia#readme",
   "dependencies": {
     "next": "16.2.12",
+    "pg": "8.23.1",
     "react": "19.3.1",
     "react-confetti": "6.4.0",
     "react-dom": "19.3.1"
