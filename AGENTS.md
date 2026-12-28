@@ -11,6 +11,7 @@ O projeto está em estágio inicial: por enquanto há apenas uma página simples
 ## Stack
 
 - **Next.js 16.2.12** com App Router (diretório `app/`)
+- **Node.js 26**, fixado em `engines` no `package.json` (lido pelo CI) e no `.nvmrc` (`nvm use`); altere os dois juntos
 - **React 19.3.1**
 - **JavaScript** (sem TypeScript)
 - **PostgreSQL 19.0** para desenvolvimento local, via Docker Compose
