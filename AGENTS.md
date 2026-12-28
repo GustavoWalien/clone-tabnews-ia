@@ -44,3 +44,5 @@ npm run db:down # remover o container do banco (os dados ficam no volume)
 
 - **Toda rota precisa de um teste E2E**, que acessa o servidor e o banco de verdade, sem mocks. Ao criar ou alterar uma rota, crie ou atualize o teste na mesma mudança, em `tests/`, espelhando o caminho da rota e o método HTTP: `GET /api/v1/status` → `tests/api/v1/status/get.test.js`.
 - Idioma do projeto: português do Brasil (conteúdo e mensagens de commit).
+- **Siga o GitHub Flow.** Toda mudança nasce numa branch nova, criada a partir da `main` atualizada (`git switch main && git pull`), e entra na `main` por um pull request. Nunca faça commit direto na `main`.
+- **Depois do merge, apague a branch local e a remota** (`git branch -d <branch>` e `git push origin --delete <branch>`), volte para a `main` e atualize.
