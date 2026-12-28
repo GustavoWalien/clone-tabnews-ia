@@ -1,0 +1,18 @@
+services:
+  database:
+    image: postgres:19.0
+    env_file: .env.development
+    ports:
+      # Acessível somente a partir desta máquina.
+      - "127.0.0.1:${POSTGRES_PORT:?use os scripts npm run db:*}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      # Via TCP, para não dar como pronto o servidor temporário da inicialização.
+      test: pg_isready -h 127.0.0.1 -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  postgres-data:

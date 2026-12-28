@@ -6,19 +6,24 @@ Este arquivo orienta agentes de IA (como o Claude Code) ao trabalhar neste repos
 
 **clone-tabnews-ia** é uma reimplementação do [TabNews](https://www.tabnews.com.br), desenvolvida como exercício do curso.dev (curso de IA do TabNews).
 
-O projeto está em estágio inicial: por enquanto há apenas uma página simples, sem banco de dados ou API.
+O projeto está em estágio inicial: por enquanto há apenas uma página simples e a rota `/api/v1/status`, que consulta o banco de dados.
 
 ## Stack
 
 - **Next.js 16.2.12** com App Router (diretório `app/`)
 - **React 19.3.1**
 - **JavaScript** (sem TypeScript)
+- **PostgreSQL 19.0** para desenvolvimento local, via Docker Compose
 
 ## Estrutura
 
 - `app/layout.js` — layout raiz (`lang="pt-BR"`, título "Curso de IA")
 - `app/page.js` — página inicial, exibe um `<h1>` sobre o curso
-- `tests/` — testes com Vitest; `global-setup.js` faz o build, sobe o servidor de produção e o desliga no fim
+- `app/api/v1/status/route.js` — `GET /api/v1/status`: data e hora atual, versão, máximo de conexões e conexões abertas do banco
+- `infra/database.js` — função `query()` para consultar o PostgreSQL
+- `tests/` — testes com Vitest; `global-setup.js` sobe o banco, faz o build, sobe o servidor de produção e o desliga no fim (o banco continua ligado)
+- `compose.yaml` — banco de dados local
+- `.env.development` — credenciais do banco local (nunca colocar segredos reais aqui)
 
 ## Comandos
 
@@ -29,9 +34,13 @@ npm run start   # servir o build de produção
 npm run lint    # verificar o código com ESLint
 npm run format  # formatar o código com Prettier
 npm run format:check  # verificar a formatação sem alterar arquivos
-npm test        # fazer o build, subir o servidor e testar as páginas com Vitest
+npm test        # subir o banco, fazer o build, subir o servidor e rodar os testes E2E
+npm run db:up   # subir o banco local e esperar ficar pronto
+npm run db:stop # parar o banco local
+npm run db:down # remover o container do banco (os dados ficam no volume)
 ```
 
 ## Convenções
 
+- **Toda rota precisa de um teste E2E**, que acessa o servidor e o banco de verdade, sem mocks. Ao criar ou alterar uma rota, crie ou atualize o teste na mesma mudança, em `tests/`, espelhando o caminho da rota e o método HTTP: `GET /api/v1/status` → `tests/api/v1/status/get.test.js`.
 - Idioma do projeto: português do Brasil (conteúdo e mensagens de commit).

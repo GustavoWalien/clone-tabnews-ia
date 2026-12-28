@@ -18,6 +18,15 @@ function runNext(...args) {
   });
 }
 
+// O banco continua ligado no fim, pois é o mesmo usado no desenvolvimento.
+async function startDatabase() {
+  const [code] = await once(
+    spawn("npm", ["run", "db:up"], { stdio: "inherit" }),
+    "exit",
+  );
+  if (code !== 0) throw new Error("Não foi possível subir o banco de dados.");
+}
+
 async function build() {
   const [code] = await once(runNext("build"), "exit");
   if (code !== 0) throw new Error("O build do Next.js falhou.");
@@ -64,6 +73,7 @@ async function stopServer(server) {
 }
 
 export default async function setup(project) {
+  await startDatabase();
   await build();
 
   const port = await getFreePort();
